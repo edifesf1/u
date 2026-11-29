@@ -3,48 +3,41 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dailymotion Player</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background:#000;
+    overflow:hidden;
 }
 
-html, body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    background: #000;
-    overflow: hidden;
+#tela{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#000;
+    cursor:pointer;
 }
 
-#tela {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+#play{
+    color:white;
+    font-size:75px;
 }
 
-#play {
-    color: white;
-    font-size: 75px;
-    opacity: 0.9;
-    text-shadow: 0 2px 12px #000;
-    user-select: none;
-}
-
-#player {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
 }
 </style>
 </head>
@@ -57,47 +50,37 @@ html, body {
 
 <script>
 
-const tela = document.getElementById("tela");
+const tela=document.getElementById("tela");
 
-function iniciar() {
+tela.addEventListener("click",function(){
 
-    let link = location.hash.substring(1);
+    const link=location.hash.substring(1);
 
-    if (!link) return;
+    if(!link) return;
 
-    try {
+    try{
 
-        const url = new URL(link);
+        const url=new URL(link);
 
-        if (!url.hostname.includes("dailymotion.com")) {
+        if(!url.hostname.endsWith("dailymotion.com")){
             return;
         }
 
-        // Solicita áudio ativado
-        url.searchParams.set("mute", "0");
+        const iframe=document.createElement("iframe");
 
-        // Solicita reprodução
-        url.searchParams.set("autoplay", "0");
+        iframe.src=url.href;
 
-        const iframe = document.createElement("iframe");
+        iframe.allow="autoplay; fullscreen; picture-in-picture";
+        iframe.allowFullscreen=true;
 
-        iframe.id = "player";
-        iframe.src = url.href;
-
-        iframe.allow =
-            "autoplay; fullscreen; picture-in-picture; web-share";
-
-        iframe.allowFullscreen = true;
-
-        tela.innerHTML = "";
+        tela.innerHTML="";
         tela.appendChild(iframe);
 
-    } catch (erro) {
-        console.log("Link inválido:", erro);
+    }catch(e){
+        console.log("Link inválido",e);
     }
-}
 
-tela.addEventListener("click", iniciar, { once: true });
+},{once:true});
 
 </script>
 
