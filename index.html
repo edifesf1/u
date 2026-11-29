@@ -74,10 +74,10 @@ function iniciar() {
         }
 
         // Solicita áudio ativado
-        url.searchParams.set("mute", "false");
+        url.searchParams.set("mute", "0");
 
         // Solicita reprodução
-        url.searchParams.set("autoplay", "1");
+        url.searchParams.set("autoplay", "0");
 
         const iframe = document.createElement("iframe");
 
