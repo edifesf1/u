@@ -17,33 +17,33 @@ html, body {
     height: 100%;
     background: #000;
     overflow: hidden;
-    font-family: Arial, sans-serif;
 }
 
 #tela {
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
+    background: #000;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000;
-}
-
-#iniciar {
-    background: #e50914;
-    color: white;
-    border: 0;
-    border-radius: 8px;
-    padding: 18px 35px;
-    font-size: 20px;
-    font-weight: bold;
     cursor: pointer;
 }
 
+#play {
+    color: white;
+    font-size: 75px;
+    opacity: 0.9;
+    text-shadow: 0 2px 12px #000;
+    user-select: none;
+}
+
 #player {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    display: none;
     border: 0;
 }
 </style>
@@ -52,49 +52,53 @@ html, body {
 <body>
 
 <div id="tela">
-    <button id="iniciar">▶ INICIAR COM SOM</button>
+    <div id="play">▶</div>
 </div>
 
 <script>
-const botao = document.getElementById("iniciar");
+
 const tela = document.getElementById("tela");
 
-function obterLink() {
-    return decodeURIComponent(location.hash.substring(1));
-}
+function iniciar() {
 
-botao.addEventListener("click", function() {
+    let link = location.hash.substring(1);
 
-    let link = obterLink();
-
-    if (!link || !link.includes("dailymotion.com")) {
-        alert("Link do Dailymotion não encontrado depois do #");
-        return;
-    }
+    if (!link) return;
 
     try {
+
         const url = new URL(link);
 
-        // Solicita reprodução com áudio
+        if (!url.hostname.includes("dailymotion.com")) {
+            return;
+        }
+
+        // Solicita áudio ativado
         url.searchParams.set("mute", "false");
+
+        // Solicita reprodução
         url.searchParams.set("autoplay", "1");
 
         const iframe = document.createElement("iframe");
 
         iframe.id = "player";
         iframe.src = url.href;
-        iframe.allow = "autoplay; fullscreen; picture-in-picture";
+
+        iframe.allow =
+            "autoplay; fullscreen; picture-in-picture; web-share";
+
         iframe.allowFullscreen = true;
 
         tela.innerHTML = "";
         tela.appendChild(iframe);
-        iframe.style.display = "block";
 
-    } catch(e) {
-        alert("Endereço inválido.");
+    } catch (erro) {
+        console.log("Link inválido:", erro);
     }
+}
 
-});
+tela.addEventListener("click", iniciar, { once: true });
+
 </script>
 
 </body>
